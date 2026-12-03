@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
   "metadata": {
     "type": "Report",
-    "displayName": "offer_intelligence_dashboardoffer_dashboard_project"
+    "displayName": "offer_intelligence"
   },
   "config": {
     "version": "2.0",
