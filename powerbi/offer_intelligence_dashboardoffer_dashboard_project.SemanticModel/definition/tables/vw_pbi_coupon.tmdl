@@ -1,0 +1,72 @@
+table vw_pbi_coupon
+	lineageTag: 8d3d78b5-eed8-4647-8a68-52e69304a534
+
+	column coupon_id
+		dataType: int64
+		formatString: 0
+		lineageTag: c0066c32-a409-4a7c-8006-33e6ffe44272
+		summarizeBy: none
+		sourceColumn: coupon_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column eligible_item_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 8f41bc8a-f8fb-41a4-bbba-a39db2696565
+		summarizeBy: sum
+		sourceColumn: eligible_item_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column eligible_brand_count
+		dataType: int64
+		formatString: 0
+		lineageTag: e4678258-72c9-485f-a03e-09982b659d9a
+		summarizeBy: sum
+		sourceColumn: eligible_brand_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column eligible_category_count
+		dataType: int64
+		formatString: 0
+		lineageTag: f1ef3fec-7ac5-45eb-b9f9-614616c844e7
+		summarizeBy: sum
+		sourceColumn: eligible_category_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column established_item_mappings
+		dataType: double
+		lineageTag: fcf974a2-7368-40bc-8c8f-3df3b90d54dc
+		summarizeBy: sum
+		sourceColumn: established_item_mappings
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column local_item_mappings
+		dataType: double
+		lineageTag: 11e8d90c-568d-4dcc-81fa-5229387e546d
+		summarizeBy: sum
+		sourceColumn: local_item_mappings
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition vw_pbi_coupon = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost", "digital_offer_analytics", [ReturnSingleDatabase=true]),
+				    digital_offer_analytics_vw_pbi_coupon = Source{[Schema="digital_offer_analytics",Item="vw_pbi_coupon"]}[Data]
+				in
+				    digital_offer_analytics_vw_pbi_coupon
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

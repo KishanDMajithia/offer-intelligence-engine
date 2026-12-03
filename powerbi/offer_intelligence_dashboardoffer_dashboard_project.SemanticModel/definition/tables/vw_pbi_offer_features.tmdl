@@ -1,0 +1,405 @@
+table vw_pbi_offer_features
+	lineageTag: ef822dae-9f8a-44ba-a75a-e7089e31c515
+
+	column source_set
+		dataType: string
+		lineageTag: 241f8af6-3378-456c-bb5b-7abdd18f1757
+		summarizeBy: none
+		sourceColumn: source_set
+
+		annotation SummarizationSetBy = Automatic
+
+	column offer_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 4a21a6dd-e48f-494d-8c04-3029559f2415
+		summarizeBy: sum
+		sourceColumn: offer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column campaign_id
+		dataType: int64
+		formatString: 0
+		lineageTag: b5638334-7a7f-4771-a517-74256fb39a4c
+		summarizeBy: none
+		sourceColumn: campaign_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column coupon_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 8efee38b-585b-43a4-9795-ba10b112f5a1
+		summarizeBy: none
+		sourceColumn: coupon_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 3cfd0b25-318d-4ace-9b71-be89856e43fd
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column redemption_status
+		dataType: int64
+		formatString: 0
+		lineageTag: a203aa92-a9ae-4faa-a87e-73fd0e5102a5
+		summarizeBy: sum
+		sourceColumn: redemption_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column campaign_type
+		dataType: string
+		lineageTag: 12c68b4b-2aeb-4929-9284-0985fc54ee84
+		summarizeBy: none
+		sourceColumn: campaign_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column campaign_start_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: fb2e3c7f-364c-4d12-9d70-3ee59602643d
+		summarizeBy: none
+		sourceColumn: campaign_start_date
+
+		variation Variation
+			isDefault
+			relationship: f3082636-3285-4d62-b6e6-190b81a67e7f
+			defaultHierarchy: LocalDateTable_cd8328ff-b7bd-4be3-af10-a194bc5e6f06.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column campaign_end_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c80e2416-5537-4289-9f78-2712d7dc74b8
+		summarizeBy: none
+		sourceColumn: campaign_end_date
+
+		variation Variation
+			isDefault
+			relationship: d3682187-0f70-4fc4-9d9f-37992394a323
+			defaultHierarchy: LocalDateTable_52b634d3-34d5-419d-9258-bf2a58841c83.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column campaign_duration_days
+		dataType: int64
+		formatString: 0
+		lineageTag: c424ac95-c9ca-464c-8c4d-24277833d368
+		summarizeBy: sum
+		sourceColumn: campaign_duration_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column eligible_item_count
+		dataType: int64
+		formatString: 0
+		lineageTag: db8f46eb-1e2d-41b0-b343-f883150c89a2
+		summarizeBy: sum
+		sourceColumn: eligible_item_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column eligible_brand_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 9557bb2e-92a8-4e7b-9ed7-5fb706f3fd09
+		summarizeBy: sum
+		sourceColumn: eligible_brand_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column eligible_category_count
+		dataType: int64
+		formatString: 0
+		lineageTag: ef5873af-1d9f-4603-8d0e-f7d0eca14d8f
+		summarizeBy: sum
+		sourceColumn: eligible_category_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column demographic_available
+		dataType: int64
+		formatString: 0
+		lineageTag: 0f95cb12-823b-42ae-a182-321357ba851f
+		summarizeBy: sum
+		sourceColumn: demographic_available
+
+		annotation SummarizationSetBy = Automatic
+
+	column age_range
+		dataType: string
+		lineageTag: 7e2088cc-fe27-4fb6-ba84-2ebb5f1e1fd1
+		summarizeBy: none
+		sourceColumn: age_range
+
+		annotation SummarizationSetBy = Automatic
+
+	column marital_status
+		dataType: string
+		lineageTag: c8949f01-1a64-40e4-8e33-c2d00baf77d7
+		summarizeBy: none
+		sourceColumn: marital_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column rented
+		dataType: int64
+		formatString: 0
+		lineageTag: d5acd962-e9b2-4d4c-b757-4a613c5421fb
+		summarizeBy: sum
+		sourceColumn: rented
+
+		annotation SummarizationSetBy = Automatic
+
+	column family_size
+		dataType: string
+		lineageTag: d1dc1db6-8441-4188-843f-cff32a331dbd
+		summarizeBy: none
+		sourceColumn: family_size
+
+		annotation SummarizationSetBy = Automatic
+
+	column no_of_children
+		dataType: string
+		lineageTag: fc7f8847-4b20-4829-b7f1-0e2a3db5b64d
+		summarizeBy: none
+		sourceColumn: no_of_children
+
+		annotation SummarizationSetBy = Automatic
+
+	column income_bracket
+		dataType: int64
+		formatString: 0
+		lineageTag: 0620dc23-40f6-4204-9b1a-ad5d7fe5d568
+		summarizeBy: sum
+		sourceColumn: income_bracket
+
+		annotation SummarizationSetBy = Automatic
+
+	column prior_transaction_rows
+		dataType: int64
+		formatString: 0
+		lineageTag: ef297db9-6d28-4c7e-b0d2-fdc567ffecdc
+		summarizeBy: sum
+		sourceColumn: prior_transaction_rows
+
+		annotation SummarizationSetBy = Automatic
+
+	column prior_active_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 0437319a-1a86-43a0-9fb8-ce3c01fc6e0d
+		summarizeBy: sum
+		sourceColumn: prior_active_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column prior_unique_items
+		dataType: int64
+		formatString: 0
+		lineageTag: dd4b721e-6d35-4b1b-b60d-3562f865f133
+		summarizeBy: sum
+		sourceColumn: prior_unique_items
+
+		annotation SummarizationSetBy = Automatic
+
+	column prior_quantity
+		dataType: double
+		lineageTag: 9e5556ba-6a50-4236-b859-6261c175ee14
+		summarizeBy: sum
+		sourceColumn: prior_quantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column prior_sales_value
+		dataType: double
+		lineageTag: 3bb66f69-18ea-4c5c-b4f4-edf2ec31b056
+		summarizeBy: sum
+		sourceColumn: prior_sales_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column prior_other_discount_magnitude
+		dataType: double
+		lineageTag: 2b52cfa6-03ba-4db5-b022-234e9135e7c7
+		summarizeBy: sum
+		sourceColumn: prior_other_discount_magnitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column prior_coupon_discount_magnitude
+		dataType: double
+		lineageTag: dbc1b108-e6c5-4fac-be57-951bb7a93677
+		summarizeBy: sum
+		sourceColumn: prior_coupon_discount_magnitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column prior_coupon_discounted_rows
+		dataType: int64
+		formatString: 0
+		lineageTag: de72f99a-0e52-4885-a5be-1ad214bdf6cd
+		summarizeBy: sum
+		sourceColumn: prior_coupon_discounted_rows
+
+		annotation SummarizationSetBy = Automatic
+
+	column active_days_30d
+		dataType: int64
+		formatString: 0
+		lineageTag: bdb6646b-e564-47e7-abfe-addff640dec6
+		summarizeBy: sum
+		sourceColumn: active_days_30d
+
+		annotation SummarizationSetBy = Automatic
+
+	column sales_30d
+		dataType: double
+		lineageTag: 661d3e2e-dd83-405b-8d54-329ca35b5852
+		summarizeBy: sum
+		sourceColumn: sales_30d
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column active_days_90d
+		dataType: int64
+		formatString: 0
+		lineageTag: ab351c12-27e9-4923-89d7-6f88e2e388cd
+		summarizeBy: sum
+		sourceColumn: active_days_90d
+
+		annotation SummarizationSetBy = Automatic
+
+	column sales_90d
+		dataType: double
+		lineageTag: aab03fa8-ba7a-48b5-8584-566413df3731
+		summarizeBy: sum
+		sourceColumn: sales_90d
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column days_since_last_purchase
+		dataType: int64
+		formatString: 0
+		lineageTag: d3195694-0406-419c-84cb-24544c5321eb
+		summarizeBy: sum
+		sourceColumn: days_since_last_purchase
+
+		annotation SummarizationSetBy = Automatic
+
+	column matched_coupon_categories_180d
+		dataType: int64
+		formatString: 0
+		lineageTag: 9b2b1034-0810-4a11-aba2-7fae3b909d5d
+		summarizeBy: sum
+		sourceColumn: matched_coupon_categories_180d
+
+		annotation SummarizationSetBy = Automatic
+
+	column matched_category_sales_180d
+		dataType: double
+		lineageTag: 64028574-f5af-4e06-b3c2-63f44b0b89bf
+		summarizeBy: sum
+		sourceColumn: matched_category_sales_180d
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column matched_category_txn_rows_180d
+		dataType: int64
+		formatString: 0
+		lineageTag: b123b47f-d0c5-45d1-b1eb-f6c9d3372fc3
+		summarizeBy: sum
+		sourceColumn: matched_category_txn_rows_180d
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_match_ratio_180d
+		dataType: double
+		lineageTag: 6925b0bc-a90d-43e8-9d37-bc692c026382
+		summarizeBy: sum
+		sourceColumn: category_match_ratio_180d
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column prior_offers_received
+		dataType: int64
+		formatString: 0
+		lineageTag: 6300f37a-98b5-4593-85fe-c251e972e4f0
+		summarizeBy: sum
+		sourceColumn: prior_offers_received
+
+		annotation SummarizationSetBy = Automatic
+
+	column prior_offers_redeemed
+		dataType: int64
+		formatString: 0
+		lineageTag: 7c99d862-52e4-4e8b-a170-dcb84e359622
+		summarizeBy: sum
+		sourceColumn: prior_offers_redeemed
+
+		annotation SummarizationSetBy = Automatic
+
+	column prior_offer_redemption_rate
+		dataType: double
+		lineageTag: 94670b0a-c662-417d-8c59-c106f744a581
+		summarizeBy: sum
+		sourceColumn: prior_offer_redemption_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Relevance Band' = SWITCH(TRUE(), 'vw_pbi_offer_features'[category_match_ratio_180d] = 0, "No recent category match", 'vw_pbi_offer_features'[category_match_ratio_180d] < 0.5, "Partial match (<50%)", 'vw_pbi_offer_features'[category_match_ratio_180d] < 1, "Strong partial match", "All coupon categories matched")
+		lineageTag: ecbad78b-df45-4278-9775-9c25c68de9d1
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Recency Band' = SWITCH(TRUE(), ISBLANK('vw_pbi_offer_features'[days_since_last_purchase]), "5: No prior purchase", 'vw_pbi_offer_features'[days_since_last_purchase] <= 7, "1: 0-7 days", 'vw_pbi_offer_features'[days_since_last_purchase] <= 30, "2: 8-30 days", 'vw_pbi_offer_features'[days_since_last_purchase] <= 90, "3: 31-90 days", "4: Over 90 days")
+		lineageTag: 52201bf1-eb5a-405d-a641-9ed9c6b9782c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition vw_pbi_offer_features = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost", "digital_offer_analytics", [ReturnSingleDatabase=true]),
+				    digital_offer_analytics_vw_pbi_offer_features = Source{[Schema="digital_offer_analytics",Item="vw_pbi_offer_features"]}[Data]
+				in
+				    digital_offer_analytics_vw_pbi_offer_features
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

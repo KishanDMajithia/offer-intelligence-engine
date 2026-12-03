@@ -1,0 +1,33 @@
+table vw_pbi_coupon_category
+	lineageTag: 45e0f3be-82bc-48c3-9d06-e87e99002d7a
+
+	column coupon_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 0192ae74-1d28-48ee-bb89-22624ce024fc
+		summarizeBy: none
+		sourceColumn: coupon_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: c39619a5-b45f-4615-bbe9-4f18aaff54c3
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	partition vw_pbi_coupon_category = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost", "digital_offer_analytics", [ReturnSingleDatabase=true]),
+				    digital_offer_analytics_vw_pbi_coupon_category = Source{[Schema="digital_offer_analytics",Item="vw_pbi_coupon_category"]}[Data]
+				in
+				    digital_offer_analytics_vw_pbi_coupon_category
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,18 @@
+table 'Target Pct'
+	lineageTag: 2fe908f1-7b7e-4c48-9da5-d7f4bd88782a
+
+	column 'Target Pct'
+		dataType: int64
+		formatString: 0"%"
+		lineageTag: e5024128-bc38-4668-985b-98ccdf6d5251
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Target Pct' = calculated
+		mode: import
+		source = GENERATESERIES(10, 100, 10)
+
+	annotation PBI_Id = f68804b837e3450f908799a2e04aa52a
+

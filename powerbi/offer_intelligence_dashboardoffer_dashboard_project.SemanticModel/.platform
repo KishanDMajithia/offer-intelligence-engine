@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "offer_intelligence_dashboardoffer_dashboard_project"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "0b7c6c19-19df-43d9-aef7-d0ba84b17bd4"
+  }
+}

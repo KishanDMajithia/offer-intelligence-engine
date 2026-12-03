@@ -1,0 +1,38 @@
+model Model
+	culture: en-IN
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["vw_pbi_campaign","vw_pbi_coupon","vw_pbi_coupon_category","vw_pbi_customer","vw_pbi_data_quality","vw_pbi_offer_features","vw_pbi_offer_history","vw_pbi_transactions","model_scores"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table vw_pbi_campaign
+ref table DateTableTemplate_84b4e3a5-69e9-43be-acf8-e361d622ceb4
+ref table LocalDateTable_ba821636-f64c-48f6-89eb-758e9891ad90
+ref table LocalDateTable_199d7a45-b5ab-42eb-8c49-189768567fb3
+ref table vw_pbi_coupon
+ref table vw_pbi_coupon_category
+ref table vw_pbi_customer
+ref table LocalDateTable_30f6a0b5-9282-4d90-b9f0-98170e081721
+ref table LocalDateTable_9af124d4-07d3-4331-926d-e546a39da316
+ref table vw_pbi_data_quality
+ref table vw_pbi_offer_features
+ref table LocalDateTable_cd8328ff-b7bd-4be3-af10-a194bc5e6f06
+ref table LocalDateTable_52b634d3-34d5-419d-9258-bf2a58841c83
+ref table vw_pbi_offer_history
+ref table LocalDateTable_a34fc0af-5b7d-4c46-8fff-7d0db64b819e
+ref table LocalDateTable_e71ddf09-5a5d-4a64-a3b3-f96e9f116cad
+ref table vw_pbi_transactions
+ref table LocalDateTable_f5376bf6-5a2c-40e6-827b-24b9f3d57dc4
+ref table model_scores
+ref table 'Target Pct'
+
+ref cultureInfo en-IN
+

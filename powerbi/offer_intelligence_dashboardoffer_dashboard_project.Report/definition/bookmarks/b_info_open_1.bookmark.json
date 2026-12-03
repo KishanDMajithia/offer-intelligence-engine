@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Info open - page 1",
+  "name": "b_info_open_1",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "ov_dim",
+      "ov_panel",
+      "ov_close"
+    ],
+    "suppressActiveSection": true,
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "s1_overview",
+    "sections": {
+      "s1_overview": {
+        "visualContainers": {
+          "ov_dim": {
+            "singleVisual": {
+              "visualType": "textbox"
+            }
+          },
+          "ov_panel": {
+            "singleVisual": {
+              "visualType": "textbox"
+            }
+          },
+          "ov_close": {
+            "singleVisual": {
+              "visualType": "actionButton"
+            }
+          }
+        }
+      }
+    }
+  }
+}

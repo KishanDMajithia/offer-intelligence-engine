@@ -1,0 +1,82 @@
+table vw_pbi_campaign
+	lineageTag: ea130c50-338a-4bbc-a68f-9a9efeb2406c
+
+	column campaign_id
+		dataType: int64
+		formatString: 0
+		lineageTag: a8760450-816b-40dd-a628-8711a432a546
+		summarizeBy: none
+		sourceColumn: campaign_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column campaign_type
+		dataType: string
+		lineageTag: fbb5ae80-3e35-4580-a903-c1aa9cc5344e
+		summarizeBy: none
+		sourceColumn: campaign_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column start_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0aaf29bc-c8cc-4b5b-a779-25581159b230
+		summarizeBy: none
+		sourceColumn: start_date
+
+		variation Variation
+			isDefault
+			relationship: 83b74824-2226-461d-a94e-b720f3c8df53
+			defaultHierarchy: LocalDateTable_ba821636-f64c-48f6-89eb-758e9891ad90.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column end_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b07e485c-2146-4edd-b76e-e966667d41de
+		summarizeBy: none
+		sourceColumn: end_date
+
+		variation Variation
+			isDefault
+			relationship: 056a69f8-a44a-4b6d-95ca-f88840384804
+			defaultHierarchy: LocalDateTable_199d7a45-b5ab-42eb-8c49-189768567fb3.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column campaign_duration_days
+		dataType: int64
+		formatString: 0
+		lineageTag: b33c313a-44e5-41cb-a59f-1daee84074fb
+		summarizeBy: sum
+		sourceColumn: campaign_duration_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column dataset_role
+		dataType: string
+		lineageTag: 54d285c5-f948-4bbf-854a-8c4266c79908
+		summarizeBy: none
+		sourceColumn: dataset_role
+
+		annotation SummarizationSetBy = Automatic
+
+	partition vw_pbi_campaign = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost", "digital_offer_analytics", [ReturnSingleDatabase=true]),
+				    digital_offer_analytics_vw_pbi_campaign = Source{[Schema="digital_offer_analytics",Item="vw_pbi_campaign"]}[Data]
+				in
+				    digital_offer_analytics_vw_pbi_campaign
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

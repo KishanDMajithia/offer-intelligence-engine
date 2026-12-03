@@ -1,0 +1,48 @@
+table vw_pbi_data_quality
+	lineageTag: 089780fa-61cd-4109-b382-344fb46aba59
+
+	column check_name
+		dataType: string
+		lineageTag: eb219b68-2309-4509-b1c5-d8ee9b75a8ad
+		summarizeBy: none
+		sourceColumn: check_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column observed_value
+		dataType: string
+		lineageTag: 8a38a7cd-0958-43ce-8f4d-52c8def5b8e8
+		summarizeBy: none
+		sourceColumn: observed_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column expected_or_rule
+		dataType: string
+		lineageTag: 9268a13b-ce60-47ed-a21e-7ff8e3676026
+		summarizeBy: none
+		sourceColumn: expected_or_rule
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: b0b42f97-7ac4-451f-a05b-bcdc9de3ee33
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition vw_pbi_data_quality = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost", "digital_offer_analytics", [ReturnSingleDatabase=true]),
+				    digital_offer_analytics_vw_pbi_data_quality = Source{[Schema="digital_offer_analytics",Item="vw_pbi_data_quality"]}[Data]
+				in
+				    digital_offer_analytics_vw_pbi_data_quality
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+
