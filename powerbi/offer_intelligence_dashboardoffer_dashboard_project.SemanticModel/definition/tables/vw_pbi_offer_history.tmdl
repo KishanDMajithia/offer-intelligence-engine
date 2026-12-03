@@ -1,0 +1,352 @@
+table vw_pbi_offer_history
+	lineageTag: 1eecd3da-d81d-48a6-959b-ec2514595374
+
+	measure 'Offers Sent' = DISTINCTCOUNT('vw_pbi_offer_history'[offer_id])
+		formatString: #,0
+		lineageTag: cf7493c1-77bc-463f-8bd1-8509142de569
+
+	measure Redemptions = SUM('vw_pbi_offer_history'[redemption_status])
+		formatString: #,0
+		lineageTag: 78dbadfa-d7b1-4842-bb26-a8a42a1de463
+
+	measure 'Redemption Rate' = DIVIDE([Redemptions], [Offers Sent])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: bacb2c4a-7678-433f-ba35-497783e1b025
+
+	measure 'Unique Customers Targeted' = DISTINCTCOUNT('vw_pbi_offer_history'[customer_id])
+		formatString: #,0
+		lineageTag: e3441e78-1961-49f9-9156-4fd02e1b1320
+
+	measure 'Unique Redeemers' = CALCULATE(DISTINCTCOUNT('vw_pbi_offer_history'[customer_id]), 'vw_pbi_offer_history'[redemption_status] = 1)
+		formatString: #,0
+		lineageTag: f0f3bd0d-3dbb-4dc3-b73f-c70442e25f94
+
+	measure 'Coupons Used' = DISTINCTCOUNT('vw_pbi_offer_history'[coupon_id])
+		formatString: #,0
+		lineageTag: b31e5a05-204d-4305-ac37-d392e87bb71d
+
+	measure 'Feature Offers' = DISTINCTCOUNT('vw_pbi_offer_features'[offer_id])
+		formatString: #,0
+		lineageTag: a1944e7c-8c4d-4c38-8e95-fba5c80fb80c
+
+	measure 'Feature Redemptions' = SUM('vw_pbi_offer_features'[redemption_status])
+		formatString: #,0
+		lineageTag: 601281c4-11cf-460a-9c8e-ebdce73ab348
+
+	measure 'Feature Redemption Rate' = DIVIDE([Feature Redemptions], [Feature Offers])
+		formatString: 0.00%
+		lineageTag: 2384a2a4-194a-4c27-a96e-e9668d419ccf
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Offers With Recent Category Match' = CALCULATE([Feature Offers], 'vw_pbi_offer_features'[category_match_ratio_180d] > 0)
+		formatString: #,0
+		lineageTag: f83dcc5b-bb28-4e2b-bc1b-fc427db673b0
+
+	measure 'Recent Category Match %' = DIVIDE([Offers With Recent Category Match], [Feature Offers])
+		formatString: 0.0%
+		lineageTag: 9cd37b69-cb40-46d8-b41d-c58903a9ab10
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Days Since Last Purchase' = AVERAGE('vw_pbi_offer_features'[days_since_last_purchase])
+		formatString: 0.0
+		lineageTag: ee6ebbde-4002-4e26-9161-a26b8625a095
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Prior Offers Received' = AVERAGE('vw_pbi_offer_features'[prior_offers_received])
+		formatString: 0.0
+		lineageTag: 3058189c-02c1-4aad-9157-7b2ffd9089dc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Transaction Sales Value' = SUM('vw_pbi_transactions'[selling_price])
+		formatString: #,0
+		lineageTag: ddf48cb2-8c19-449e-a232-385133248a5b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Purchasing Customers' = DISTINCTCOUNT('vw_pbi_transactions'[customer_id])
+		formatString: #,0
+		lineageTag: c065cbb3-6e80-43a6-a9b8-931149b15796
+
+	measure 'Distinct Brands' = DISTINCTCOUNT('vw_pbi_transactions'[brand])
+		formatString: #,0
+		lineageTag: f9ec6fc3-3737-4a48-8515-04f6ef9f5d06
+
+	measure 'Distinct Categories' = DISTINCTCOUNT('vw_pbi_transactions'[category])
+		formatString: 0
+		lineageTag: 2627a507-6d8e-4595-98b6-b89d55e3d8d1
+
+	measure 'Coupon Discount Magnitude' = SUMX('vw_pbi_transactions', ABS('vw_pbi_transactions'[coupon_discount]))
+		formatString: #,0
+		lineageTag: b5c78bb5-ce0b-4d5b-b571-f7092b332a32
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Passed Checks' = CALCULATE(COUNTROWS('vw_pbi_data_quality'), 'vw_pbi_data_quality'[status] = "PASS")
+		formatString: 0
+		lineageTag: 17fbb551-75be-4fd1-975f-ad0b2442001e
+
+	measure 'Review Checks' = COALESCE(CALCULATE(COUNTROWS('vw_pbi_data_quality'), 'vw_pbi_data_quality'[status] = "REVIEW"), 0)
+		formatString: 0
+		lineageTag: 87ece06d-934f-42ee-b468-3622531e1c1a
+
+	measure 'Status Back Color' = IF(SELECTEDVALUE('vw_pbi_data_quality'[status]) = "PASS", "#DCFCE7", "#FEE2E2")
+		lineageTag: f2a71b4d-27c2-4a9f-b37d-723f2462ca9c
+
+	measure 'Status Font Color' = IF(SELECTEDVALUE('vw_pbi_data_quality'[status]) = "PASS", "#166534", "#991B1B")
+		lineageTag: 6b0a7368-6966-4583-a92a-a8e71f181293
+
+	measure 'Insight Overview' =
+			VAR n = [Offers Sent]
+			VAR r = [Redemption Rate]
+			VAR allN = CALCULATE([Offers Sent], ALL('vw_pbi_campaign'), ALL('vw_pbi_offer_history'))
+			VAR allR = CALCULATE([Redemption Rate], ALL('vw_pbi_campaign'), ALL('vw_pbi_offer_history'))
+			VAR rX = CALCULATE([Redemption Rate], ALL('vw_pbi_campaign'), ALL('vw_pbi_offer_history'), 'vw_pbi_offer_history'[campaign_type] = "X")
+			VAR rY = CALCULATE([Redemption Rate], ALL('vw_pbi_campaign'), ALL('vw_pbi_offer_history'), 'vw_pbi_offer_history'[campaign_type] = "Y")
+			VAR oneIn = DIVIDE(1, r)
+			RETURN
+			IF(ISBLANK(r) || n = 0, "Key insight:  No offers match this selection.",
+			IF(n = allN,
+			  "Key insight:  Only about 1 in " & FORMAT(ROUND(oneIn, -2), "0") & " offers is used (" & FORMAT(r, "0.00%") & "). Type X is used " & FORMAT(DIVIDE(rX, rY), "0.0") & " times more than type Y.",
+			  "Key insight:  In this selection about 1 in " & FORMAT(ROUND(oneIn, -1), "0") & " offers is used (" & FORMAT(r, "0.00%") & "), " & FORMAT(DIVIDE(r, allR), "0.0") & " times the overall rate. " & FORMAT(n, "#,0") & " offers" & IF(n < 500, ", a small group, so read the rate with care.", ".")))
+		lineageTag: 9edb8822-957c-4d3d-bca2-c33519dbf51b
+
+	measure 'Insight Customers' =
+			VAR noM = CALCULATE([Feature Redemption Rate], 'vw_pbi_offer_features'[Relevance Band] = "No recent category match")
+			VAR fullM = CALCULATE([Feature Redemption Rate], 'vw_pbi_offer_features'[Relevance Band] = "All coupon categories matched")
+			VAR rec = CALCULATE([Feature Redemption Rate], 'vw_pbi_offer_features'[Recency Band] = "1: 0-7 days")
+			VAR old = CALCULATE([Feature Redemption Rate], 'vw_pbi_offer_features'[Recency Band] = "4: Over 90 days")
+			RETURN
+			"Key insight:  No recent category match: used " & IF(ISBLANK(noM), "no data", FORMAT(noM, "0.00%")) & " of the time. Every category matched: " & IF(ISBLANK(fullM), "no data", FORMAT(fullM, "0.00%")) & ". Bought in the last 7 days: " & IF(ISBLANK(rec), "no data", FORMAT(rec, "0.00%")) & ", over 90 days ago: " & IF(ISBLANK(old), "no data", FORMAT(old, "0.00%")) & "."
+		lineageTag: 043c02fd-5ece-4d04-9482-dec4418a0e79
+
+	measure 'Insight Brands' =
+			VAR t = ADDCOLUMNS(VALUES('vw_pbi_transactions'[category]), "@s", [Transaction Sales Value])
+			VAR topRow = TOPN(1, t, [@s], DESC)
+			VAR topName = MAXX(topRow, 'vw_pbi_transactions'[category])
+			VAR share = DIVIDE(MAXX(topRow, [@s]), CALCULATE([Transaction Sales Value], ALL('vw_pbi_transactions'[category])))
+			VAR c = ADDCOLUMNS(VALUES('vw_pbi_coupon_category'[category]), "@c", CALCULATE(DISTINCTCOUNT('vw_pbi_coupon_category'[coupon_id])))
+			VAR topC = TOPN(1, c, [@c], DESC)
+			VAR cName = MAXX(topC, 'vw_pbi_coupon_category'[category])
+			VAR cN = MAXX(topC, [@c])
+						RETURN
+			IF(ISBLANK(topName), "Key insight:  No sales match this selection.",
+			IF(ISFILTERED('vw_pbi_transactions'[category]) && HASONEVALUE('vw_pbi_transactions'[category]),
+			  "Key insight:  " & topName & " is " & FORMAT(share, "0.0%") & " of sales in this view. Most coupons point to " & cName & " (" & FORMAT(cN, "#,0") & ").",
+			  "Key insight:  " & topName & " leads sales (" & FORMAT(share, "0.0%") & ")" & IF(topName = cName, " and coupons (" & FORMAT(cN, "#,0") & ").", "; " & cName & " has the most coupons (" & FORMAT(cN, "#,0") & ").")))
+		lineageTag: b1f26dcf-aa42-4a12-9fdd-dfe6a4333b0b
+
+	measure 'Insight Controls' =
+			VAR nTotal = COUNTROWS(ALL('vw_pbi_data_quality'))
+			VAR nPass = COALESCE([Passed Checks], 0)
+			RETURN
+			IF(nPass = nTotal,
+			  "Key insight:  All " & nTotal & " data checks pass. The model never sees data from after a campaign starts.",
+			  "Key insight:  " & nPass & " of " & nTotal & " data checks pass. " & (nTotal - nPass) & " need review.")
+		lineageTag: f8680745-0a5f-40c0-b35f-6e9e4f5436a6
+
+	measure 'Status Pill' =
+			VAR s = SELECTEDVALUE('vw_pbi_data_quality'[status], "")
+			VAR bg = IF(s = "PASS", "%23DCFCE7", "%23FEE2E2")
+			VAR fg = IF(s = "PASS", "%23166534", "%23991B1B")
+			RETURN
+			"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='22' viewBox='0 0 64 22'><rect width='64' height='22' rx='11' fill='" & bg & "'/><text x='32' y='15' font-family='Segoe UI,Arial' font-size='11' font-weight='bold' text-anchor='middle' fill='" & fg & "'>" & s & "</text></svg>"
+		lineageTag: e24277a2-d0a9-4a57-b654-79b2e3dd6cd9
+		dataCategory: ImageUrl
+
+	column offer_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 20e0d711-5cd2-462a-ba3f-810f2ed5e3ac
+		summarizeBy: sum
+		sourceColumn: offer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column campaign_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 903414fa-7d34-4676-8f8b-e78032e5bec4
+		summarizeBy: none
+		sourceColumn: campaign_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column coupon_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 0d82fb7e-0c32-49db-9e12-63656a7f9144
+		summarizeBy: none
+		sourceColumn: coupon_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 7d47da2e-93e7-4c40-8cdb-9173e287e185
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column redemption_status
+		dataType: int64
+		formatString: 0
+		lineageTag: 6b43d7a1-685a-4f2d-9ae0-666041e75ed2
+		summarizeBy: sum
+		sourceColumn: redemption_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column campaign_type
+		dataType: string
+		lineageTag: 7e7207ed-416a-4476-a1b5-12fea331e1ee
+		summarizeBy: none
+		sourceColumn: campaign_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column start_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8fad02b3-28c3-4c4c-a9fd-2058ace5fe8d
+		summarizeBy: none
+		sourceColumn: start_date
+
+		variation Variation
+			isDefault
+			relationship: c509c17d-49a9-4f22-a4f3-2e9400fa61e9
+			defaultHierarchy: LocalDateTable_a34fc0af-5b7d-4c46-8fff-7d0db64b819e.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column end_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 93b70c40-ff53-4bd7-acc0-0e5e02333217
+		summarizeBy: none
+		sourceColumn: end_date
+
+		variation Variation
+			isDefault
+			relationship: 7d427abe-765b-47da-b1a4-44886246e0bf
+			defaultHierarchy: LocalDateTable_e71ddf09-5a5d-4a64-a3b3-f96e9f116cad.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column campaign_duration_days
+		dataType: int64
+		formatString: 0
+		lineageTag: e3a5c08b-57f6-4ffd-8dfb-984dea8d522a
+		summarizeBy: sum
+		sourceColumn: campaign_duration_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column eligible_item_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 9a2f5ea5-16c8-4d7c-ae1f-1134b894f55c
+		summarizeBy: sum
+		sourceColumn: eligible_item_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column eligible_brand_count
+		dataType: int64
+		formatString: 0
+		lineageTag: b1a885cd-ba0b-4d74-94cb-5ac8bb7d0965
+		summarizeBy: sum
+		sourceColumn: eligible_brand_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column eligible_category_count
+		dataType: int64
+		formatString: 0
+		lineageTag: e73c506d-2eb7-412e-a153-630bfc2a1366
+		summarizeBy: sum
+		sourceColumn: eligible_category_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column demographic_available
+		dataType: int64
+		formatString: 0
+		lineageTag: ee339796-1034-4180-adcd-05b5d6531199
+		summarizeBy: sum
+		sourceColumn: demographic_available
+
+		annotation SummarizationSetBy = Automatic
+
+	column age_range
+		dataType: string
+		lineageTag: ed1c0f27-2bdc-48a4-b4bc-90eb6b88fb85
+		summarizeBy: none
+		sourceColumn: age_range
+
+		annotation SummarizationSetBy = Automatic
+
+	column marital_status
+		dataType: string
+		lineageTag: 7e42c453-413d-401a-9d5a-d7ad9e9b64d8
+		summarizeBy: none
+		sourceColumn: marital_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column rented
+		dataType: int64
+		formatString: 0
+		lineageTag: d239e155-a754-42b8-8212-1f60bfd8553d
+		summarizeBy: sum
+		sourceColumn: rented
+
+		annotation SummarizationSetBy = Automatic
+
+	column family_size
+		dataType: string
+		lineageTag: 7a663397-1014-4ed3-8117-bcce94e7c89b
+		summarizeBy: none
+		sourceColumn: family_size
+
+		annotation SummarizationSetBy = Automatic
+
+	column no_of_children
+		dataType: string
+		lineageTag: 2324b1a4-95f2-4402-90d5-25474de51260
+		summarizeBy: none
+		sourceColumn: no_of_children
+
+		annotation SummarizationSetBy = Automatic
+
+	column income_bracket
+		dataType: int64
+		formatString: 0
+		lineageTag: f244ec39-e1ee-4bbc-8993-23dc304006de
+		summarizeBy: sum
+		sourceColumn: income_bracket
+
+		annotation SummarizationSetBy = Automatic
+
+	partition vw_pbi_offer_history = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost", "digital_offer_analytics", [ReturnSingleDatabase=true]),
+				    digital_offer_analytics_vw_pbi_offer_history = Source{[Schema="digital_offer_analytics",Item="vw_pbi_offer_history"]}[Data]
+				in
+				    digital_offer_analytics_vw_pbi_offer_history
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

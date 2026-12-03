@@ -1,0 +1,202 @@
+table vw_pbi_customer
+	lineageTag: fe10517f-3f7a-4a1a-ad5e-ad4710d9c68a
+
+	column customer_id
+		dataType: int64
+		formatString: 0
+		lineageTag: d045110e-64d4-44ed-92e9-a775ca2c600d
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column transaction_rows
+		dataType: int64
+		formatString: 0
+		lineageTag: d6908c89-8acf-4e9f-8708-47f8215dcb27
+		summarizeBy: sum
+		sourceColumn: transaction_rows
+
+		annotation SummarizationSetBy = Automatic
+
+	column active_shopping_days
+		dataType: int64
+		formatString: 0
+		lineageTag: e51b2011-8482-4b61-a6e5-3d9e0a263fd7
+		summarizeBy: sum
+		sourceColumn: active_shopping_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column unique_items_bought
+		dataType: int64
+		formatString: 0
+		lineageTag: 2577198b-b0fb-4563-8d7a-762164dae4ca
+		summarizeBy: sum
+		sourceColumn: unique_items_bought
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_quantity
+		dataType: double
+		lineageTag: d39abe00-1ed4-4f1c-bd66-ecc817915323
+		summarizeBy: sum
+		sourceColumn: total_quantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_sales_value
+		dataType: double
+		lineageTag: 51ef567d-9b94-466d-be49-4065f6a9620b
+		summarizeBy: sum
+		sourceColumn: total_sales_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column avg_transaction_row_value
+		dataType: double
+		lineageTag: f4c0cbb4-3cb9-4fa4-ae0d-0bfb3b464032
+		summarizeBy: sum
+		sourceColumn: avg_transaction_row_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column other_discount_magnitude
+		dataType: double
+		lineageTag: 3bcf5c4e-5e37-4268-bf22-fbc7d78b0280
+		summarizeBy: sum
+		sourceColumn: other_discount_magnitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column coupon_discount_magnitude
+		dataType: double
+		lineageTag: 3fb2a96d-3d94-463f-bb5b-d93d5148ab7b
+		summarizeBy: sum
+		sourceColumn: coupon_discount_magnitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column rows_with_coupon_discount
+		dataType: int64
+		formatString: 0
+		lineageTag: ac2f480e-20d7-43da-97b3-8cf4802f9a1e
+		summarizeBy: sum
+		sourceColumn: rows_with_coupon_discount
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_transaction_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: db865a11-4cd8-4349-9b69-d4c7c7517ff9
+		summarizeBy: none
+		sourceColumn: first_transaction_date
+
+		variation Variation
+			isDefault
+			relationship: bc8deec9-e7d7-41e8-8d7d-83579de61569
+			defaultHierarchy: LocalDateTable_30f6a0b5-9282-4d90-b9f0-98170e081721.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column last_transaction_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 477e2e98-99d4-4e0d-8393-ca9bdc20abd8
+		summarizeBy: none
+		sourceColumn: last_transaction_date
+
+		variation Variation
+			isDefault
+			relationship: 3a9f9a2b-6d92-4c9c-8692-62447224704e
+			defaultHierarchy: LocalDateTable_9af124d4-07d3-4331-926d-e546a39da316.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column demographic_available
+		dataType: int64
+		formatString: 0
+		lineageTag: 1994c688-009e-4079-973a-b0fc9eb28b84
+		summarizeBy: sum
+		sourceColumn: demographic_available
+
+		annotation SummarizationSetBy = Automatic
+
+	column age_range
+		dataType: string
+		lineageTag: 279fbe01-4957-4387-930f-d2be1ce6bc63
+		summarizeBy: none
+		sourceColumn: age_range
+
+		annotation SummarizationSetBy = Automatic
+
+	column marital_status
+		dataType: string
+		lineageTag: d25af076-c8b5-46c7-9581-8c189fac6445
+		summarizeBy: none
+		sourceColumn: marital_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column rented
+		dataType: int64
+		formatString: 0
+		lineageTag: 2fd7b7e5-758a-4e5a-a62d-8ccb8b100737
+		summarizeBy: sum
+		sourceColumn: rented
+
+		annotation SummarizationSetBy = Automatic
+
+	column family_size
+		dataType: string
+		lineageTag: 9d8e32a7-5616-43f2-9d0c-a62b4045da2d
+		summarizeBy: none
+		sourceColumn: family_size
+
+		annotation SummarizationSetBy = Automatic
+
+	column no_of_children
+		dataType: string
+		lineageTag: 928eb55a-da0e-4cd4-8b96-80a11e5d3661
+		summarizeBy: none
+		sourceColumn: no_of_children
+
+		annotation SummarizationSetBy = Automatic
+
+	column income_bracket
+		dataType: int64
+		formatString: 0
+		lineageTag: 9fa3dbfa-8dcb-4e0f-8571-f10a6eb069a9
+		summarizeBy: sum
+		sourceColumn: income_bracket
+
+		annotation SummarizationSetBy = Automatic
+
+	partition vw_pbi_customer = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost", "digital_offer_analytics", [ReturnSingleDatabase=true]),
+				    digital_offer_analytics_vw_pbi_customer = Source{[Schema="digital_offer_analytics",Item="vw_pbi_customer"]}[Data]
+				in
+				    digital_offer_analytics_vw_pbi_customer
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

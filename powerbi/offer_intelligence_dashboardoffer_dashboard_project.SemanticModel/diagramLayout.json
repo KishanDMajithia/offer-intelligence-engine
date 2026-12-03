@@ -1,0 +1,144 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 325.1455081096766
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 375.1578235791593,
+            "y": 24.283715983962452
+          },
+          "nodeIndex": "vw_pbi_campaign",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1122.6606433709414,
+            "y": 414.57275405483836
+          },
+          "nodeIndex": "vw_pbi_data_quality",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 888.66064337094144,
+            "y": 101.04996023406636
+          },
+          "nodeIndex": "vw_pbi_coupon_category",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 441.88248311263595,
+            "y": 301.5546228362665
+          },
+          "nodeIndex": "vw_pbi_offer_history",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 727.68808149759479,
+            "y": 279.58235502012928
+          },
+          "nodeIndex": "vw_pbi_coupon",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 110.13242863602352,
+            "y": 301.29822622959966
+          },
+          "nodeIndex": "vw_pbi_customer",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 299.26791882644773,
+            "y": 655.1455081096766
+          },
+          "nodeIndex": "vw_pbi_offer_features",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": -50
+          },
+          "nodeIndex": "vw_pbi_transactions",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1356.6606433709414,
+            "y": 352.5727540548383
+          },
+          "nodeIndex": "model_scores",
+          "nodeLineageTag": "f00bd15a-1352-48a7-aafb-2664f2a296d4",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1590.6606433709414,
+            "y": 402.5727540548383
+          },
+          "nodeIndex": "Target Pct",
+          "nodeLineageTag": "2fe908f1-7b7e-4c48-9da5-d7f4bd88782a",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

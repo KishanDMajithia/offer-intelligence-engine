@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
+  "pageOrder": [
+    "s1_overview",
+    "s2_customers",
+    "s3_brands",
+    "s4_targeting",
+    "s5_controls"
+  ],
+  "activePageName": "s5_controls"
+}

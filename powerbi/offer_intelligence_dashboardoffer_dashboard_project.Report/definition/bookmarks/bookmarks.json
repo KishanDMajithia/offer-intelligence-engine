@@ -1,0 +1,35 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmarksMetadata/1.0.0/schema.json",
+  "items": [
+    {
+      "name": "b_info_open_1"
+    },
+    {
+      "name": "b_info_close_1"
+    },
+    {
+      "name": "b_info_open_2"
+    },
+    {
+      "name": "b_info_close_2"
+    },
+    {
+      "name": "b_info_open_3"
+    },
+    {
+      "name": "b_info_close_3"
+    },
+    {
+      "name": "b_info_open_4"
+    },
+    {
+      "name": "b_info_close_4"
+    },
+    {
+      "name": "b_info_open_5"
+    },
+    {
+      "name": "b_info_close_5"
+    }
+  ]
+}

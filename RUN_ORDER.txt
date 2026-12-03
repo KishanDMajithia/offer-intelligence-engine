@@ -1,0 +1,27 @@
+RUN ORDER
+
+1. Read 00_START_HERE.md
+2. Setup: docs/01_WINDOWS_SETUP.md
+3. MySQL Workbench:
+   sql/00_create_database.sql
+   sql/01_load_data.sql
+   sql/02_data_quality_checks.sql
+   sql/03_build_core_analytics.sql
+   sql/04_build_offer_feature_mart.sql
+   sql/05_business_analysis_queries.sql
+   sql/06_powerbi_views.sql
+4. Power BI:
+   powerbi/01_POWER_BI_BUILD_GUIDE.md
+   powerbi/02_DAX_MEASURES.md
+5. Python:
+   create .env from .env.example
+   pip install -r requirements.txt
+   python check_environment.py
+   open notebooks/01_redemption_propensity_model.ipynb
+6. Claude Cowork:
+   genai/00_CLAUDE_COWORK_SETUP.md
+   genai/01_MASTER_COWORK_PROMPT.md
+   genai/02_CHECKPOINT_PROMPTS.md
+7. Finish findings and dashboard screenshots.
+8. Run docs/07_GITHUB_PUBLISH_CHECKLIST.md
+9. Publish.

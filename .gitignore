@@ -1,0 +1,32 @@
+# Raw/local data
+data/raw/*
+!data/raw/.gitkeep
+
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Generated model/output files
+outputs/model/*.csv
+outputs/model/*.pkl
+outputs/tables/*.csv
+
+# Power BI local binaries
+*.pbix
+*.pbit
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Power BI project local files (cache and machine settings)
+**/.pbi/cache.abf
+**/.pbi/localSettings.json

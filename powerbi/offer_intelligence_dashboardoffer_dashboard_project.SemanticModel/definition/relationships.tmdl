@@ -1,0 +1,84 @@
+relationship 83b74824-2226-461d-a94e-b720f3c8df53
+	joinOnDateBehavior: datePartOnly
+	fromColumn: vw_pbi_campaign.start_date
+	toColumn: LocalDateTable_ba821636-f64c-48f6-89eb-758e9891ad90.Date
+
+relationship 056a69f8-a44a-4b6d-95ca-f88840384804
+	joinOnDateBehavior: datePartOnly
+	fromColumn: vw_pbi_campaign.end_date
+	toColumn: LocalDateTable_199d7a45-b5ab-42eb-8c49-189768567fb3.Date
+
+relationship bc8deec9-e7d7-41e8-8d7d-83579de61569
+	joinOnDateBehavior: datePartOnly
+	fromColumn: vw_pbi_customer.first_transaction_date
+	toColumn: LocalDateTable_30f6a0b5-9282-4d90-b9f0-98170e081721.Date
+
+relationship 3a9f9a2b-6d92-4c9c-8692-62447224704e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: vw_pbi_customer.last_transaction_date
+	toColumn: LocalDateTable_9af124d4-07d3-4331-926d-e546a39da316.Date
+
+relationship f3082636-3285-4d62-b6e6-190b81a67e7f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: vw_pbi_offer_features.campaign_start_date
+	toColumn: LocalDateTable_cd8328ff-b7bd-4be3-af10-a194bc5e6f06.Date
+
+relationship d3682187-0f70-4fc4-9d9f-37992394a323
+	joinOnDateBehavior: datePartOnly
+	fromColumn: vw_pbi_offer_features.campaign_end_date
+	toColumn: LocalDateTable_52b634d3-34d5-419d-9258-bf2a58841c83.Date
+
+relationship c509c17d-49a9-4f22-a4f3-2e9400fa61e9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: vw_pbi_offer_history.start_date
+	toColumn: LocalDateTable_a34fc0af-5b7d-4c46-8fff-7d0db64b819e.Date
+
+relationship 7d427abe-765b-47da-b1a4-44886246e0bf
+	joinOnDateBehavior: datePartOnly
+	fromColumn: vw_pbi_offer_history.end_date
+	toColumn: LocalDateTable_e71ddf09-5a5d-4a64-a3b3-f96e9f116cad.Date
+
+relationship b557727f-7146-4ae1-9d10-d6288aeb0955
+	joinOnDateBehavior: datePartOnly
+	fromColumn: vw_pbi_transactions.transaction_date
+	toColumn: LocalDateTable_f5376bf6-5a2c-40e6-827b-24b9f3d57dc4.Date
+
+relationship AutoDetected_d5e36f3e-8d9f-4357-be31-107b28e38b21
+	fromColumn: vw_pbi_offer_features.campaign_id
+	toColumn: vw_pbi_campaign.campaign_id
+
+relationship AutoDetected_392308eb-19b3-4e72-9136-cd2aa2438984
+	fromColumn: vw_pbi_offer_history.campaign_id
+	toColumn: vw_pbi_campaign.campaign_id
+
+relationship AutoDetected_df554e75-fce4-402c-8e06-2b2aa4bb5c7f
+	fromColumn: vw_pbi_coupon_category.coupon_id
+	toColumn: vw_pbi_coupon.coupon_id
+
+relationship AutoDetected_6d951f90-3b0e-44ea-bb85-9ef0b5e7a724
+	fromColumn: vw_pbi_offer_features.coupon_id
+	toColumn: vw_pbi_coupon.coupon_id
+
+relationship AutoDetected_afff0e97-662a-401d-b012-b3012c957d39
+	fromColumn: vw_pbi_offer_history.coupon_id
+	toColumn: vw_pbi_coupon.coupon_id
+
+relationship AutoDetected_5602d76c-3818-4bc7-9764-58378a905ca6
+	fromColumn: vw_pbi_offer_features.customer_id
+	toColumn: vw_pbi_customer.customer_id
+
+relationship AutoDetected_3552a025-05c4-4c34-82ff-0bc2cb25fd78
+	fromColumn: vw_pbi_offer_history.customer_id
+	toColumn: vw_pbi_customer.customer_id
+
+relationship AutoDetected_fe610fe7-10ab-42d1-8dc1-b47bd4921087
+	fromColumn: vw_pbi_transactions.customer_id
+	toColumn: vw_pbi_customer.customer_id
+
+relationship AutoDetected_8574ecc3-0290-4a2e-9013-4aab72aa808b
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: vw_pbi_offer_history.offer_id
+	toColumn: vw_pbi_offer_features.offer_id
+

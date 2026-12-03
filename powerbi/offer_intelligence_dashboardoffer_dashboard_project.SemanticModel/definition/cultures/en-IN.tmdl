@@ -1,0 +1,293 @@
+cultureInfo en-IN
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "vw_pbi_offer_history.campaign_id": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "vw_pbi_offer_history",
+			          "ConceptualProperty": "campaign_id"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Campaign": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "vw_pbi_offer_history.campaign_type": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "vw_pbi_offer_history",
+			          "ConceptualProperty": "campaign_type"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Type": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "vw_pbi_offer_history.offers_sent": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "vw_pbi_offer_history",
+			          "ConceptualProperty": "Offers Sent"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Offers": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "vw_pbi_offer_history.redemptions": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "vw_pbi_offer_history",
+			          "ConceptualProperty": "Redemptions"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Redeemed": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "vw_pbi_offer_history.redemption_rate": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "vw_pbi_offer_history",
+			          "ConceptualProperty": "Redemption Rate"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Rate": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "model_scores.propensity_decile": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "model_scores",
+			          "ConceptualProperty": "propensity_decile"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Score group": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "model_scores.scored_offers": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "model_scores",
+			          "ConceptualProperty": "Scored Offers"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Offers": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "model_scores.scored_redemptions": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "model_scores",
+			          "ConceptualProperty": "Scored Redemptions"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Redeemed": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "model_scores.scored_redemption_rate": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "model_scores",
+			          "ConceptualProperty": "Scored Redemption Rate"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Rate": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "vw_pbi_data_quality.check_name": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "vw_pbi_data_quality",
+			          "ConceptualProperty": "check_name"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Check": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "vw_pbi_data_quality.observed_value": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "vw_pbi_data_quality",
+			          "ConceptualProperty": "observed_value"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Observed": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "vw_pbi_data_quality.expected_or_rule": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "vw_pbi_data_quality",
+			          "ConceptualProperty": "expected_or_rule"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Expected": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "vw_pbi_data_quality.status": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "vw_pbi_data_quality",
+			          "ConceptualProperty": "status"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "vw_pbi_offer_history.status_pill": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "vw_pbi_offer_history",
+			          "ConceptualProperty": "Status Pill"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Status": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

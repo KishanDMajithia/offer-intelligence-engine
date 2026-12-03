@@ -1,0 +1,7 @@
+A retailer runs digital coupon campaigns for different customer-product combinations. Redemption is extremely low, at roughly 0.9%, so sending offers indiscriminately creates poor customer relevance and inefficient promotional spend.
+
+
+
+Project solution - 
+
+Which offers work, for whom, on what products, and how can future campaigns be targeted more effectively?
