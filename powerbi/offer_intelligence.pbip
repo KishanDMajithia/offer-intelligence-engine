@@ -3,7 +3,7 @@
   "artifacts": [
     {
       "report": {
-        "path": "offer_intelligence_dashboardoffer_dashboard_project.Report"
+        "path": "offer_intelligence.Report"
       }
     }
   ],
