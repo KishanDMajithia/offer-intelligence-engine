@@ -140,4 +140,4 @@ Scored Baseline Redemption Rate =
 DIVIDE([Scored Redemptions], [Scored Offers])
 ```
 
-For the What-if targeting simulator, create the parameter first. Then ask an AI assistant to generate the final DAX using the exact parameter table/column names and validate it against a filtered CSV sample.
+For the What-if targeting simulator, create the parameter first. Then write the final DAX using the exact parameter table and column names and validate it against a filtered CSV sample.

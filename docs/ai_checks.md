@@ -1,17 +1,6 @@
-# AI Validation Log
+# What AI helped with, and what I checked
 
-Real examples from this project. Each one shows what AI helped with and what I checked myself.
-
-## Entry template
-
-### [Date] - [Short issue]
-
-**Problem** What was I trying to do?
-**AI contribution** What did the AI write or explain?
-**Risk if accepted blindly** What could be wrong?
-**My check** What did I check on my own?
-**Decision** What did I keep, change or reject?
-**What I learned** One sentence.
+AI tools helped with parts of this project. These are real examples of what they did and how I checked it.
 
 ---
 

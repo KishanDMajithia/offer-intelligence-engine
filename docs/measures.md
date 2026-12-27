@@ -64,7 +64,7 @@ $$\text{Recall at 10\%} = \dfrac{\text{Redemptions in the top group}}{\text{All 
 | Passed Checks | Counts data checks with status PASS. 5. |
 | Review Checks | Counts data checks that need a look. 0. |
 
-## 8 interview questions
+## Common questions
 
 1. **What does Redemption Rate show, and why is it so low?**
    It is used offers divided by sent offers. It is 0.93%, about 1 in 100, because most offers are not used.

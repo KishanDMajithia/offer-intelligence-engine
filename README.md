@@ -1,95 +1,152 @@
-# Digital Retail Offer Intelligence
+![Which coupon offers actually get used?](images/banner.png)
 
-An end-to-end analytics project exploring digital offer adoption, customer relevance and propensity-based targeting using **MySQL, Power BI and Python**, with help from AI tools.
+<p align="center">
+  <a href="#try-two-questions">Try two questions</a> ·
+  <a href="#take-the-tour">Take the tour</a> ·
+  <a href="#what-i-found">What I found</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#get-in-touch">Get in touch</a>
+</p>
 
-> This is a fictional retail-offers case study built from a public competition dataset. It is not American Express data and is not presented as an American Express project.
+A retailer sends coupons to its customers. Almost all of them are ignored. I wanted to know **which offers work, for whom, and who should get one first.**
 
-## Business question
+| Offers studied | Offers used | Redemptions found in the top 10% |
+|:---:|:---:|:---:|
+| **78,369** | **729** (about 1 in 100) | **46%**, in a test on later campaigns |
 
-**Which offers work, for whom, and how can future offers be targeted more relevantly?**
+## Try two questions
 
-## Why this project exists
+**1. Which offers do you think get used most?**
+A) The customer had bought every category on the coupon  B) Half or more, but not all  C) None of them
 
-Low offer-redemption rates can create irrelevant customer experiences, inefficient promotional targeting and difficulty understanding which offer/customer patterns deserve attention.
+<details>
+<summary><b>Show the answer</b></summary>
+<br>
 
-## Architecture
+**B**, at 2.75%. A full match is used 0.90% of the time and no match 0.14%.
+Group B is small (53 redemptions), so it is an idea to test, not a rule.
 
-```text
-Campaign + Customer + Transaction + Coupon + Item Data
-                         |
-                         v
-                       MySQL
-          Data Quality + Analytics Mart
-              /                    \
-             v                      v
-        Power BI               Python
-     Decision Support     Logistic Regression
-              \                    /
-               \                  /
-                v                v
-               Business Recommendations
-                         ^
-                         |
-                      AI tools
-        Technical Copilot + QA Challenger
+</details>
+
+**2. You can send only 1 offer in 10. How many of the redemptions can you still reach?**
+
+<details>
+<summary><b>Show the answer</b></summary>
+<br>
+
+**46%**, if you pick the top 10% by model score. Those offers are used 5.76% of the time against 1.25% overall:
+
+```math
+\text{Lift} = \dfrac{\text{use rate in the top group}}{\text{use rate overall}} = \dfrac{5.76}{1.25} \approx 4.61
 ```
 
-## Project components
+</details>
 
-### MySQL
-Source-table design, data quality, joins, time-aware feature engineering and reusable Power BI views.
+## Take the tour
 
-### Power BI
-Five pages:
-1. Executive Offer Performance
-2. Customer & Offer Relevance
-3. Brand & Category Opportunity
-4. Targeting Intelligence
-5. Data Quality & Controls
+![Tour of the five dashboard pages](images/tour.gif)
 
-### Python
-An interpretable Logistic Regression model ranks historical offer impressions by redemption propensity. Evaluation focuses on lift/gains, precision and recall rather than headline accuracy.
+Open a page to look closer.
 
-### Generative AI
-AI tools are used as a technical copilot for code review, troubleshooting, leakage checks, DAX debugging, model explanation and documentation review. Deterministic calculations remain in SQL/Python and material AI-assisted changes are independently validated. The Power BI measures were written with AI help and each one was checked against SQL; I am still learning DAX.
+<details>
+<summary><b>1. Which coupon offers get used?</b></summary>
+<br>
 
-## Data safeguards and limitations
+![Overview page](powerbi/screenshots/01_executive_offer_performance.png)
 
-- Predictive features use information strictly before campaign start.
-- Missing demographic customers are retained and flagged.
-- `coupon_discount` cannot be deterministically linked to a `coupon_id` from the transaction table.
-- Results describe observed associations/historical targeting performance, not causal incremental revenue.
+</details>
 
-## Repository guide
+<details>
+<summary><b>2. Does a matching offer get used more?</b></summary>
+<br>
 
-Start with `00_START_HERE.md`.
+![Customers page](powerbi/screenshots/02_customer_offer_relevance.png)
 
-## Dataset
+</details>
 
-Raw data is intentionally excluded from version control. See `data/README.md`.
+<details>
+<summary><b>3. Where do customers spend, and where do coupons point?</b></summary>
+<br>
 
-## Results
+![Brands page](powerbi/screenshots/03_brand_category_opportunity.png)
 
-Full detail is in `docs/05_FINDINGS_TEMPLATE.md`. In short:
+</details>
 
-- Only about 1 in 100 offers is used (729 of 78,369 offers, 18 campaigns, 1,428 customers).
-- Campaign type X is used 1.10% of the time and type Y 0.45%.
-- Offers with no recent link to what the customer bought are almost never used (0.14%). A strong partial link has the highest rate (2.75%), but it is a small group (53 redemptions).
-- Offers are used most by customers who bought in the last 7 days (1.06%), then fewer as the gap grows.
-- A simple model sorted the test offers into 10 equal groups. The top group was used 5.76% of the time against 1.25% overall (Lift@10% of 4.61). It held 46.1% of the redemptions.
-- All 5 data checks pass and the leakage check found 0 violations.
+<details>
+<summary><b>4. Who should get an offer first?</b></summary>
+<br>
 
-Limits: the test has only 371 redemptions, so numbers are noisy. These are patterns in past offers. They do not show that an offer caused a purchase, and no money impact is claimed.
+![Targeting page](powerbi/screenshots/04_targeting_intelligence.png)
 
-## Dashboard
+</details>
 
-![Executive offer performance](powerbi/screenshots/01_executive_offer_performance.png)
-![Targeting intelligence](powerbi/screenshots/04_targeting_intelligence.png)
+<details>
+<summary><b>5. Can the numbers be trusted?</b></summary>
+<br>
 
-More screenshots are in `powerbi/screenshots/`.
+![Controls page](powerbi/screenshots/05_data_quality_controls.png)
 
-To open the dashboard yourself: run the SQL files and the notebook first (the notebook writes `outputs/model/train_scored.csv`), then open the `.pbip` file in Power BI Desktop. In the `model_scores` table, replace `<PROJECT_FOLDER>` in the file path with the folder where you saved this project, and point the MySQL source at your own server. The `.pbix`, the data cache and the raw data are not in this repository.
+</details>
 
-## Responsible AI
+## What I found
 
-See `genai/03_AI_VALIDATION_LOG_TEMPLATE.md` for what AI helped with and how it was checked.
+| Finding | What I would do with it |
+|---|---|
+| Campaign type X is used 1.10% of the time, type Y 0.45% | Study what type X does differently |
+| Offers with no recent category match are almost never used (0.14%) | Stop sending those |
+| Customers who bought in the last 7 days use offers most (1.06%) | Start with recent buyers |
+| Fuel is the third biggest category and has no coupons | Ask why, or try one |
+| The top 10% by score hold 46% of redemptions | With a small budget, send to them first |
+
+The full evidence and limits for each are in [findings](docs/findings.md).
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[7 data files] --> B[MySQL<br>clean, check, join]
+    B --> C[Power BI<br>5-page dashboard]
+    B --> D[Python<br>logistic regression]
+    D --> C
+    C --> E[Who gets an offer first]
+```
+
+| Part | What is in it | Look here |
+|---|---|---|
+| SQL | Loading, data checks, joins, features and reporting views | [`sql/`](sql) |
+| Python | A simple model that sorts offers by how likely they are to be used | [`notebooks/`](notebooks) |
+| Power BI | Five pages, filters, a top-share selector and takeaways that change with the filters | [`powerbi/`](powerbi) |
+| Measures | What each number means, in plain words | [measures](docs/measures.md) |
+
+**Keeping it honest**
+
+- The model only sees what happened **before** each campaign started.
+- It was tested on the latest campaigns, not on a random split.
+- Headline numbers were checked against SQL queries.
+
+## What this does not show
+
+These are patterns in past offers. They do not prove that an offer caused a purchase, and no money gain is claimed.
+The test had only 371 redemptions, so treat its numbers as noisy.
+
+<details>
+<summary><b>Run it yourself</b></summary>
+<br>
+
+Follow [how to run it](docs/how_to_run.md). You will need MySQL, Python and Power BI Desktop.
+The data files are not included.
+
+</details>
+
+## About this project
+
+I used AI tools for ideas and to ease the work, including the Power BI measures, and checked the results.
+I am still learning DAX. [Here is what AI helped with and what I checked.](docs/ai_checks.md)
+
+The retailer is fictional. The data comes from a public competition, and this is not a project of any company.
+
+## Get in touch
+
+Have a question, or a similar problem in your business? Write to me.
+
+**Kishan D Majithia** · [kishan13majithia@gmail.com](mailto:kishan13majithia@gmail.com) · [https://kishan-majithia-portfolio.vercel.app](https://kishan-majithia-portfolio.vercel.app)

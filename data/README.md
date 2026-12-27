@@ -1,17 +1,15 @@
-# Data Folder
+# Data
 
-Expected local files in `data/raw/`:
+The data comes from a public competition dataset and is **not included** in this repository.
 
-- train.csv
-- test.csv
-- campaign_data.csv
-- coupon_item_mapping.csv
-- customer_demographics.csv
-- customer_transaction_data.csv
-- item_data.csv
+To run the project, put these seven files in `data/raw/`:
 
-The runnable download bundle contains the files supplied in this chat so you can run immediately.
+- `train.csv`
+- `test.csv`
+- `campaign_data.csv`
+- `coupon_item_mapping.csv`
+- `customer_demographics.csv`
+- `customer_transaction_data.csv`
+- `item_data.csv`
 
-`data/raw/` is excluded by `.gitignore`, so raw data is not accidentally committed to GitHub.
-
-Before public release, confirm the original dataset's license/competition terms and link to the official source rather than re-hosting data unless redistribution is allowed.
+What each column means: [data dictionary](../docs/data_dictionary.md).
